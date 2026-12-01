@@ -15,6 +15,7 @@ import {
   saveAppointmentCharges,
 } from "../services/api";
 import ClientSearchSelect from "./ClientSearchSelect";
+import RecordPeekPanel from "./RecordPeekPanel";
 import AddClientModal from "./AddClientModal";
 import PianoForm from "./PianoForm";
 import "../styles/AppointmentModal.css";
@@ -145,6 +146,8 @@ function AppointmentModal({
   onClose,
   onSaved,
   onDeleted,
+  initialClientId = "",
+  initialPianoId = "",
 }) {
   const isEditing = Boolean(appointment);
 
@@ -196,6 +199,7 @@ function AppointmentModal({
   const [showClientModal, setShowClientModal] = useState(false);
   const [showPianoModal, setShowPianoModal] = useState(false);
   const [collapsedPianos, setCollapsedPianos] = useState({});
+  const [peekRecord, setPeekRecord] = useState(null);
 
   async function handleGenerateInvoice() {
     if (!appointment?.id) return;
@@ -258,7 +262,8 @@ function AppointmentModal({
     if (!appointment) {
       setFormData({
         ...EMPTY_FORM,
-        pianos: [],
+        client_id: initialClientId || "",
+        pianos: initialPianoId ? [{ ...EMPTY_PIANO, piano_id: initialPianoId }] : [],
       });
 
       return;
@@ -325,7 +330,7 @@ function AppointmentModal({
           })
         ) || [],
     });
-  }, [appointment]);
+  }, [appointment, initialClientId, initialPianoId]);
 
   /*
    * The selected client's addresses.
@@ -1054,6 +1059,15 @@ function AppointmentModal({
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
+              <div className="appointment-record-links">
+                {formData.client_id && (
+                  <button type="button" onClick={() => setPeekRecord({ type: "client", id: formData.client_id })}>View Client</button>
+                )}
+                {formData.pianos.find((item) => item.piano_id) && (
+                  <button type="button" onClick={() => setPeekRecord({ type: "piano", id: formData.pianos.find((item) => item.piano_id).piano_id })}>View Piano</button>
+                )}
+              </div>
+
               {/* Client */}
               <div className="appointment-form-field">
                 <label htmlFor="appointment-client">
@@ -1724,6 +1738,10 @@ function AppointmentModal({
             handleClientSaved
           }
         />
+      )}
+
+      {peekRecord && (
+        <RecordPeekPanel type={peekRecord.type} id={peekRecord.id} onClose={() => setPeekRecord(null)} />
       )}
 
       {showPianoModal && (
