@@ -39,8 +39,7 @@
 }
 
 .record-peek-loading button,
-.appointment-record-links button,
-.appointment-record-link {
+ .appointment-record-links button {
   min-height: 36px;
   padding: 7px 11px;
   border: 1px solid var(--border-color, #cbd1d8);
@@ -58,15 +57,7 @@
   margin: 0 0 14px;
 }
 
-.appointment-piano-actions {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-}
-
-.appointment-record-links button:hover,
-.appointment-record-link:hover,
+ .appointment-record-links button:hover,
 .record-peek-loading button:hover {
   background: var(--surface-muted, #f1f3f5);
 }
@@ -78,14 +69,5 @@
 
   .record-peek-overlay--form {
     padding: 0;
-  }
-
-  .appointment-piano-actions {
-    gap: 6px;
-  }
-
-  .appointment-record-link {
-    padding-inline: 8px;
-    font-size: 0.875rem;
   }
 }
