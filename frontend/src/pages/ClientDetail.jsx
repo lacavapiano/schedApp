@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getClient, getAppointments, getServiceTypes, deleteClient } from "../services/api";
 import AddClientModal from "../components/AddClientModal";
 import PianoForm from "../components/PianoForm";
+import AppointmentModal from "../components/AppointmentModal";
 import ClientDiscounts from "../components/ClientDiscounts";
 import PageLayout from "../components/PageLayout";
 import "../styles/ClientDetail.css";
@@ -44,6 +45,7 @@ function ClientDetail() {
   const [error, setError] = useState("");
   const [showEditModal, setShowEditModal] = useState(false);
   const [showAddPiano, setShowAddPiano] = useState(false);
+  const [showAppointmentModal, setShowAppointmentModal] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [deletingClient, setDeletingClient] = useState(false);
 
@@ -211,6 +213,9 @@ function ClientDetail() {
           </button>
 
           <div className="action-button-group">
+            <button className="action-button action-button--secondary" onClick={() => setShowAppointmentModal(true)}>
+              + Schedule Appointment
+            </button>
             <button
               className="action-button action-button--primary"
               onClick={() => setShowEditModal(true)}
@@ -535,6 +540,15 @@ function ClientDetail() {
             client={client}
             onClose={() => setShowEditModal(false)}
             onSaved={handleClientSaved}
+          />
+        )}
+
+        {showAppointmentModal && (
+          <AppointmentModal
+            initialClientId={client.id}
+            onClose={() => setShowAppointmentModal(false)}
+            onSaved={async () => { setShowAppointmentModal(false); await loadClient(); }}
+            onDeleted={async () => { setShowAppointmentModal(false); await loadClient(); }}
           />
         )}
 
