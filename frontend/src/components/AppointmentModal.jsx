@@ -1060,17 +1060,14 @@ function AppointmentModal({
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <div className="appointment-record-links">
-                {formData.client_id && (
-                  <button type="button" onClick={() => setPeekRecord({ type: "client", id: formData.client_id })}>View Client</button>
-                )}
-              </div>
-
               {/* Client */}
               <div className="appointment-form-field">
-                <label htmlFor="appointment-client">
-                  Client *
-                </label>
+                <div className="appointment-field-label-row">
+                  <label htmlFor="appointment-client">Client *</label>
+                  {formData.client_id && (
+                    <button className="appointment-inline-record-link" type="button" onClick={() => setPeekRecord({ type: "client", id: formData.client_id })}>View Client</button>
+                  )}
+                </div>
 
                 <ClientSearchSelect
                   clients={clients}
@@ -1255,18 +1252,19 @@ function AppointmentModal({
 
                       {collapsedPianos[appointmentPiano.id || appointmentPiano.piano_id || `new-piano-${index}`] === false && (
                       <div className="appointment-piano-content">
-                      {appointmentPiano.piano_id && (
-                        <div className="appointment-record-links">
-                          <button
-                            type="button"
-                            onClick={() => setPeekRecord({ type: "piano", id: appointmentPiano.piano_id })}
-                          >
-                            View Piano
-                          </button>
-                        </div>
-                      )}
                       <div className="appointment-form-field">
-                        <label>Piano</label>
+                        <div className="appointment-field-label-row">
+                          <label>Piano</label>
+                          {appointmentPiano.piano_id && (
+                            <button
+                              className="appointment-inline-record-link"
+                              type="button"
+                              onClick={() => setPeekRecord({ type: "piano", id: appointmentPiano.piano_id })}
+                            >
+                              View Piano
+                            </button>
+                          )}
+                        </div>
 
                         <select
                           value={
