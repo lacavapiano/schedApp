@@ -16,6 +16,7 @@ import {
 } from "../services/api";
 import ClientSearchSelect from "./ClientSearchSelect";
 import RecordPeekPanel from "./RecordPeekPanel";
+import "../styles/RecordPeekPanel.css";
 import AddClientModal from "./AddClientModal";
 import PianoForm from "./PianoForm";
 import "../styles/AppointmentModal.css";
