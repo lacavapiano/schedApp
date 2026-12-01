@@ -212,24 +212,14 @@ function ClientDetail() {
             ← Back to Clients
           </button>
 
-          <div className="action-button-group">
-            <button className="action-button action-button--secondary" onClick={() => setShowAppointmentModal(true)}>
-              + Schedule Appointment
-            </button>
-            <button
-              className="action-button action-button--primary"
-              onClick={() => setShowEditModal(true)}
-            >
-              Edit Client
-            </button>
-            <button
-              className="action-button action-button--danger"
-              onClick={handleDeleteClient}
-              disabled={deletingClient}
-            >
-              {deletingClient ? "Deleting..." : "Delete Client"}
-            </button>
-          </div>
+          <details className="record-actions-menu">
+            <summary>Actions <span aria-hidden="true">▾</span></summary>
+            <div className="record-actions-menu-panel">
+              <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setShowAppointmentModal(true); }}>Schedule Appointment</button>
+              <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setShowEditModal(true); }}>Edit Client</button>
+              <button type="button" className="record-actions-danger" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); handleDeleteClient(); }} disabled={deletingClient}>{deletingClient ? "Deleting..." : "Delete Client"}</button>
+            </div>
+          </details>
         </div>
 
         {deleteError && <p className="action-button-error" role="alert">{deleteError}</p>}
