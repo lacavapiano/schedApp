@@ -27,7 +27,7 @@ export default function RecordPeekPanel({ type, id, onClose }) {
   // Use the same editable forms as the standalone Client Details and Piano
   // Details pages so both views have identical fields and save behavior.
   if (type === "client") {
-    return <div className="record-peek-overlay"><AddClientModal client={record} onClose={onClose} onSaved={onClose} /></div>;
+    return <div className="record-peek-overlay record-peek-overlay--form"><AddClientModal client={record} onClose={onClose} onSaved={onClose} /></div>;
   }
-  return <div className="record-peek-overlay"><PianoForm piano={record} onClose={onClose} onSaved={onClose} /></div>;
+  return <div className="record-peek-overlay record-peek-overlay--form"><PianoForm piano={record} onClose={onClose} onSaved={onClose} /></div>;
 }
