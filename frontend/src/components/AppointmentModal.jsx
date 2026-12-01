@@ -1064,9 +1064,6 @@ function AppointmentModal({
                 {formData.client_id && (
                   <button type="button" onClick={() => setPeekRecord({ type: "client", id: formData.client_id })}>View Client</button>
                 )}
-                {formData.pianos.find((item) => item.piano_id) && (
-                  <button type="button" onClick={() => setPeekRecord({ type: "piano", id: formData.pianos.find((item) => item.piano_id).piano_id })}>View Piano</button>
-                )}
               </div>
 
               {/* Client */}
@@ -1247,13 +1244,24 @@ function AppointmentModal({
                           </span>
                         </button>
 
-                        <button
-                          type="button"
-                          className="appointment-remove-button appointment-piano-remove-button"
-                          onClick={() => removePiano(index)}
-                        >
-                          Remove
-                        </button>
+                        <div className="appointment-piano-actions">
+                          {appointmentPiano.piano_id && (
+                            <button
+                              type="button"
+                              className="appointment-record-link"
+                              onClick={() => setPeekRecord({ type: "piano", id: appointmentPiano.piano_id })}
+                            >
+                              View Piano
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="appointment-remove-button appointment-piano-remove-button"
+                            onClick={() => removePiano(index)}
+                          >
+                            Remove
+                          </button>
+                        </div>
                       </div>
 
                       {collapsedPianos[appointmentPiano.id || appointmentPiano.piano_id || `new-piano-${index}`] === false && (
