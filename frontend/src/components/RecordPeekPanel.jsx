@@ -11,6 +11,8 @@ export default function RecordPeekPanel({ type, id, onClose }) {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setRecord(null);
+    setError("");
     (type === "client" ? getClient(id) : getPiano(id))
       .then((data) => { if (active) setRecord(data); })
       .catch((err) => { if (active) setError(err.message || "Unable to load record."); })
