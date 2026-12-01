@@ -71,3 +71,54 @@
     padding: 0;
   }
 }
+
+/* Low-emphasis links sit beside the field label instead of competing with inputs. */
+.appointment-field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.appointment-field-label-row > label {
+  margin: 0;
+}
+
+.appointment-inline-record-link {
+  display: inline;
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #68717d);
+  font: inherit;
+  font-size: 0.82em;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.appointment-inline-record-link:hover {
+  background: transparent;
+  color: var(--text-primary, #20242b);
+  text-decoration-color: currentColor;
+}
+
+.appointment-inline-record-link:focus-visible {
+  outline: 2px solid var(--text-primary, #20242b);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+:root[data-theme="dark"] .appointment-inline-record-link {
+  color: var(--text-secondary, #aeb7c2);
+}
+
+:root[data-theme="dark"] .appointment-inline-record-link:hover {
+  color: var(--text-primary, #f2f4f7);
+}
+
