@@ -3,6 +3,13 @@ import { createClient, updateClient } from "../services/api";
 import "../styles/ClientModal.css";
 import "../styles/ActionButtons.css";
 
+function formatPhoneNumber(value) {
+  const digits = String(value || "").replace(/\D/g, "").slice(0, 10);
+  if (digits.length <= 3) return digits ? "(" + digits : "";
+  if (digits.length <= 6) return "(" + digits.slice(0, 3) + ") " + digits.slice(3);
+  return "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + " - " + digits.slice(6);
+}
+
 function AddClientModal({
   onClose,
   onClientAdded,
@@ -636,7 +643,7 @@ function AddClientModal({
                         "phones",
                         index,
                         "phone",
-                        event.target.value
+                        formatPhoneNumber(event.target.value)
                       )
                     }
                   />
