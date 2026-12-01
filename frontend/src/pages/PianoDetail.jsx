@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { deletePiano, getAppointments, getAppointmentCharges, getPiano, getServiceTypes } from "../services/api";
 import PianoForm from "../components/PianoForm";
+import AppointmentModal from "../components/AppointmentModal";
 import PageLayout from "../components/PageLayout";
 import "../styles/Pianos.css";
 import "../styles/ActionButtons.css";
@@ -164,6 +165,7 @@ function PianoDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showEditForm, setShowEditForm] = useState(false);
+  const [showAppointmentModal, setShowAppointmentModal] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [deletingPiano, setDeletingPiano] = useState(false);
   const [serviceHistory, setServiceHistory] = useState([]);
@@ -288,6 +290,9 @@ function PianoDetail() {
             ← Back to Pianos
           </button>
           <div className="action-button-group">
+            <button className="action-button action-button--secondary" onClick={() => setShowAppointmentModal(true)}>
+              + Schedule Appointment
+            </button>
             <button className="action-button action-button--primary" onClick={() => setShowEditForm(true)}>
               Edit Piano
             </button>
@@ -454,6 +459,16 @@ function PianoDetail() {
             <div className="piano-service-history-empty">No completed service history has been recorded for this piano yet.</div>
           )}
         </section>
+
+        {showAppointmentModal && (
+          <AppointmentModal
+            initialClientId={piano.client_id || piano.client?.id || ""}
+            initialPianoId={piano.id}
+            onClose={() => setShowAppointmentModal(false)}
+            onSaved={async () => { setShowAppointmentModal(false); await loadPiano(); }}
+            onDeleted={async () => { setShowAppointmentModal(false); await loadPiano(); }}
+          />
+        )}
 
         {showEditForm && (
           <PianoForm
