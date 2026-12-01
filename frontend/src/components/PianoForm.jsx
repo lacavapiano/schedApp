@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPiano, getClients, updatePiano } from "../services/api";
 import "../styles/ActionButtons.css";
+import "../styles/Pianos.css";
 
 function PianoForm({
   piano = null,
