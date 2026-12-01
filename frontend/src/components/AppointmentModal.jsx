@@ -1244,28 +1244,27 @@ function AppointmentModal({
                           </span>
                         </button>
 
-                        <div className="appointment-piano-actions">
-                          {appointmentPiano.piano_id && (
-                            <button
-                              type="button"
-                              className="appointment-record-link"
-                              onClick={() => setPeekRecord({ type: "piano", id: appointmentPiano.piano_id })}
-                            >
-                              View Piano
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            className="appointment-remove-button appointment-piano-remove-button"
-                            onClick={() => removePiano(index)}
-                          >
-                            Remove
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          className="appointment-remove-button appointment-piano-remove-button"
+                          onClick={() => removePiano(index)}
+                        >
+                          Remove
+                        </button>
                       </div>
 
                       {collapsedPianos[appointmentPiano.id || appointmentPiano.piano_id || `new-piano-${index}`] === false && (
                       <div className="appointment-piano-content">
+                      {appointmentPiano.piano_id && (
+                        <div className="appointment-record-links">
+                          <button
+                            type="button"
+                            onClick={() => setPeekRecord({ type: "piano", id: appointmentPiano.piano_id })}
+                          >
+                            View Piano
+                          </button>
+                        </div>
+                      )}
                       <div className="appointment-form-field">
                         <label>Piano</label>
 
