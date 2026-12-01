@@ -289,21 +289,14 @@ function PianoDetail() {
           <button className="action-button action-button--quiet" onClick={() => navigate("/pianos")}>
             ← Back to Pianos
           </button>
-          <div className="action-button-group">
-            <button className="action-button action-button--secondary" onClick={() => setShowAppointmentModal(true)}>
-              + Schedule Appointment
-            </button>
-            <button className="action-button action-button--primary" onClick={() => setShowEditForm(true)}>
-              Edit Piano
-            </button>
-            <button
-              className="action-button action-button--danger"
-              onClick={handleDeletePiano}
-              disabled={deletingPiano}
-            >
-              {deletingPiano ? "Deleting..." : "Delete Piano"}
-            </button>
-          </div>
+          <details className="record-actions-menu">
+            <summary>Actions <span aria-hidden="true">▾</span></summary>
+            <div className="record-actions-menu-panel">
+              <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setShowAppointmentModal(true); }}>Schedule Appointment</button>
+              <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setShowEditForm(true); }}>Edit Piano</button>
+              <button type="button" className="record-actions-danger" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); handleDeletePiano(); }} disabled={deletingPiano}>{deletingPiano ? "Deleting..." : "Delete Piano"}</button>
+            </div>
+          </details>
         </div>
 
         {deleteError && <p className="action-button-error" role="alert">{deleteError}</p>}
