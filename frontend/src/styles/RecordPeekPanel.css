@@ -1,0 +1,13 @@
+
+/* Quick record previews opened from the appointment editor. */
+.appointment-record-links { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+.appointment-record-links button { border:1px solid var(--border-color,#ccc); border-radius:6px; padding:7px 11px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+.record-peek-overlay { position:fixed; inset:0; z-index:1200; display:flex; justify-content:flex-end; background:rgba(0,0,0,.38); }
+.record-peek-panel { width:min(440px,94vw); height:100%; overflow-y:auto; background:var(--panel-background,#fff); color:var(--text-color,#222); box-shadow:-8px 0 28px rgba(0,0,0,.2); padding:20px; }
+.record-peek-panel > header { display:flex; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:-20px; padding:8px 0 14px; background:inherit; border-bottom:1px solid var(--border-color,#ddd); }
+.record-peek-panel > header h2 { margin:0; font-size:1.15rem; }
+.record-peek-panel > header button { border:0; background:transparent; color:inherit; font-size:1.7rem; cursor:pointer; }
+.record-peek-content { padding-top:12px; overflow-wrap:anywhere; }
+.record-peek-content h3 { margin:0 0 16px; }
+.record-peek-content h4 { margin:22px 0 8px; }
+.record-peek-content p { margin:10px 0; line-height:1.45; }
