@@ -1023,7 +1023,7 @@ function AddClientModal({
                               "phones",
                               phoneIndex,
                               "phone",
-                              event.target.value
+                              formatPhoneNumber(event.target.value)
                             )
                           }
                         />
